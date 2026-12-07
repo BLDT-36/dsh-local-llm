@@ -1,0 +1,4 @@
+# dsh-local-llm bundle patch: mounts the local ollama bridge plugin.
+- insert:
+    - id: local-llm
+      name: 'dsh-local-llm'

@@ -1,0 +1,48 @@
+{
+  "name": "dsh-local-llm",
+  "version": "0.1.0",
+  "description": "本机 ollama 的桥：让 agent 像调 web_search 一样调本地模型看图、写代码草稿、压缩长文本。零 API 花费。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "meta": {
+    "title": "本地模型桥",
+    "description": "把本机 ollama 接成四个工具：local_llm_status / local_vision / local_code / local_summary。看图、出代码草稿、压缩长文本都不花 API 钱。"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/ollama.js && node --check lib/image.js && node --check lib/tools.js",
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "ollama",
+    "local-llm",
+    "vision",
+    "offline"
+  ],
+  "license": "MIT"
+}
