@@ -40,40 +40,23 @@ curl http://127.0.0.1:11434/api/tags
 
 ## 装
 
-克隆到任意目录（下称 `$PLUGIN`），再把它接进 DSH profile：
+一条命令：
 
-```powershell
-$PLUGIN = "D:\plugins\dsh-local-llm"   # 换成你放的地方
-git clone https://github.com/BLDT-36/dsh-local-llm $PLUGIN
-
-# 1. junction 进 profile（Windows 用 Junction，无需管理员）
-$nm = "$env:USERPROFILE\.dsh\profiles\desktop\node_modules"
-New-Item -ItemType Junction -Path "$nm\dsh-local-llm" -Target $PLUGIN -Force
-
-#    macOS / Linux 用软链：
-#    ln -s "$PLUGIN" ~/.dsh/profiles/desktop/node_modules/dsh-local-llm
+```sh
+dsh plugin --profile desktop add github:BLDT-36/dsh-local-llm
 ```
 
-2. 编辑 `~/.dsh/profiles/desktop/package.json`，两处各加一条：
+`desktop` 换成你实际在用的 profile（`dsh web` 用户填 `web`）。
+DSH 会把它下载进 profile、写进 `dsh.profile.bundles`，重启后自动加载。
 
-```jsonc
-{
-  "dependencies": {
-    "dsh-local-llm": "link:D:/plugins/dsh-local-llm"   // ← 你的实际路径
-  },
-  "dsh": {
-    "profile": {
-      "bundles": [ /* ...原有项... */ "dsh-local-llm" ]
-    }
-  }
-}
+**要改源码**才用本地目录装：
+
+```sh
+git clone https://github.com/BLDT-36/dsh-local-llm D:/plugins/dsh-local-llm
+dsh plugin --profile desktop add D:/plugins/dsh-local-llm
 ```
 
-3. 重启 DSH。工具列表里出现 `local_llm_status` 就成功了。
-
-> 为什么不直接 `npm install`：DSH 的插件目录是本机路径，
-> `link:` 协议 + junction 的组合能让 DSH 加载器把它当成普通依赖，
-> 同时你改源码立刻生效，不用重新打包。
+`add` 会自动登记 bundle，**不用手改 `package.json`**。
 
 ## 环境变量
 

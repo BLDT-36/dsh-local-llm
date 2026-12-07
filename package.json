@@ -29,6 +29,12 @@
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "marketplace": {
+      "profiles": ["desktop", "web"],
+      "requiresBuildApproval": false,
+      "requiresRestart": true,
+      "manualSteps": true
     }
   },
   "scripts": {
